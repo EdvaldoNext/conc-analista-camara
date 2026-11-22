@@ -293,6 +293,7 @@
       <button data-pane="p-bas">Conhecimentos Básicos</button>
     </div>
     <span class="counter" data-count="geral">0/0 concluídos</span>
+    <span class="note" id="save-state">salvando…</span>
   </div>
 
   <!-- ===== TI ===== -->
@@ -842,13 +843,96 @@
 </footer>
 </main>
 
+<script src="turso-config.js"></script>
 <script>
 (function(){
   "use strict";
   var STORE_KEY='cmc-ti-plano-v1';
   var state={};
+  var dirty={};
+  var remoteReady=false;
   try{ state=JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{}; }catch(e){ state={}; }
   function persist(){ try{ localStorage.setItem(STORE_KEY,JSON.stringify(state)); }catch(e){} }
+  function setSave(text){
+    var el=document.getElementById('save-state');
+    if(el) el.textContent=text;
+  }
+  function bindArg(value){
+    if(typeof value==='number') return {type:'integer', value:String(value)};
+    return {type:'text', value:String(value)};
+  }
+  function pipeline(statements){
+    if(!window.TURSO_URL || !window.TURSO_TOKEN) return Promise.reject(new Error('sem token'));
+    return fetch(window.TURSO_URL+'/v2/pipeline', {
+      method:'POST',
+      headers:{
+        Authorization:'Bearer '+window.TURSO_TOKEN,
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify({
+        requests: statements.map(function(s){
+          return {type:'execute', stmt:{sql:s.sql, args:(s.args||[]).map(bindArg)}};
+        }).concat([{type:'close'}])
+      })
+    }).then(function(r){
+      return r.json().then(function(data){
+        if(!r.ok) throw new Error('banco');
+        var results=data.results||[];
+        for(var i=0;i<statements.length;i++){
+          if(!results[i] || results[i].type==='error') throw new Error('banco');
+        }
+        return results;
+      });
+    });
+  }
+  function nowIso(){ return new Date().toISOString(); }
+  function saveOne(id, marcado){
+    return pipeline([{
+      sql:'INSERT INTO progresso (id, marcado, atualizado) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET marcado=excluded.marcado, atualizado=excluded.atualizado',
+      args:[id, marcado?1:0, nowIso()]
+    }]);
+  }
+  function paintChecks(){
+    document.querySelectorAll('input[type=checkbox][data-g]').forEach(function(cb){
+      if(dirty[cb.id]) return;
+      cb.checked=!!state[cb.id];
+    });
+    refresh();
+  }
+  function pullCloud(){
+    if(!window.TURSO_TOKEN){ setSave('não salvou na nuvem'); return; }
+    setSave('salvando…');
+    pipeline([{sql:'SELECT id, marcado FROM progresso'}]).then(function(results){
+      var exec=results[0] && results[0].response && results[0].response.result;
+      var cols=(exec && exec.cols || []).map(function(c){ return c.name; });
+      var rows=exec && exec.rows || [];
+      var seen={};
+      rows.forEach(function(row){
+        var item={};
+        cols.forEach(function(name, i){
+          var cell=row[i];
+          item[name]=cell && cell.value!=null ? cell.value : '';
+        });
+        seen[item.id]=true;
+        if(!dirty[item.id]) state[item.id]=String(item.marcado)==='1';
+      });
+      var pending=[];
+      Object.keys(state).forEach(function(id){
+        if(state[id] && !seen[id] && !dirty[id]) pending.push(id);
+      });
+      persist();
+      paintChecks();
+      remoteReady=true;
+      var jobs=pending.map(function(id){ return saveOne(id, true); });
+      Object.keys(dirty).forEach(function(id){ jobs.push(saveOne(id, !!state[id])); });
+      return Promise.all(jobs);
+    }).then(function(){
+      Object.keys(dirty).forEach(function(id){ delete dirty[id]; });
+      setSave('salvo na nuvem');
+    }).catch(function(){
+      setSave('não salvou na nuvem');
+    });
+  }
 
   /* navegação principal */
   var navButtons=document.querySelectorAll('#tabs button');
@@ -903,9 +987,22 @@
 
   document.querySelectorAll('input[type=checkbox][data-g]').forEach(function(cb){
     cb.checked=!!state[cb.id];
-    cb.addEventListener('change',function(){ state[cb.id]=cb.checked; persist(); refresh(); });
+    cb.addEventListener('change',function(){
+      state[cb.id]=cb.checked;
+      dirty[cb.id]=true;
+      persist();
+      refresh();
+      setSave('salvando…');
+      saveOne(cb.id, cb.checked).then(function(){
+        delete dirty[cb.id];
+        setSave('salvo na nuvem');
+      }).catch(function(){
+        setSave('não salvou na nuvem');
+      });
+    });
   });
   refresh();
+  pullCloud();
 
   /* rota inicial por hash */
   function fromHash(){
