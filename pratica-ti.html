@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prática — Analista Legislativo · TI · Câmara de Cuiabá</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314506b'/%3E%3Cpath d='M9 9h14v3.5H9zm0 5.5h9v3.5H9zm0 5.5h14V23H9z' fill='%23f4f8fa'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#edf1f4;--surface:#fff;--surface-2:#f6f9fa;
+    --ink:#18242e;--muted:#51626f;--faint:#7c8a95;
+    --line:#d8e0e6;--line-strong:#bcc9d2;
+    --primary:#14506b;--primary-dark:#0e3a4e;--primary-soft:#e3eef2;
+    --green:#1d6b4f;--green-soft:#e4f1ea;
+    --red:#a83a32;--red-soft:#f7e6e3;
+    --amber:#96580f;--amber-soft:#f8ecda;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,select{font:inherit}
+  button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  header.top{position:sticky;top:0;z-index:30;background:rgba(237,241,244,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top-inner{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .brand{font-weight:700;color:var(--primary-dark);font-size:15px;line-height:1.25;min-width:0}
+  .brand small{display:block;font-weight:400;font-size:12px;color:var(--faint)}
+  .navlinks{display:flex;gap:8px;flex-wrap:wrap}
+  .navlinks a{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;font-size:13px;color:var(--primary-dark);min-height:40px;display:inline-flex;align-items:center}
+  .stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .pill{font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted)}
+  .pill b{color:var(--primary-dark)}
+  .wrap{max-width:920px;margin:0 auto;padding:16px 16px 80px;min-width:0}
+  h1{font-size:clamp(22px,4vw,30px);line-height:1.25;margin:8px 0}
+  .fase{background:var(--amber-soft);border-left:3px solid var(--amber);border-radius:0 10px 10px 0;padding:12px 14px;color:#5f3d0c;font-size:14.5px}
+  .modes,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+  .modes button,.go{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+  .modes button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:8px 12px;max-width:100%}
+  .progress{height:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0 14px}
+  .progress>i{display:block;height:100%;background:var(--green);width:0}
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .tag{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary-dark)}
+  .tag.med{background:var(--amber-soft);color:var(--amber)}
+  .tag.easy{background:var(--green-soft);color:var(--green)}
+  .stem{font-weight:600;font-size:17px;margin:6px 0 12px}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px;cursor:pointer;color:var(--ink);min-height:44px}
+  .opt:hover:not(:disabled){border-color:var(--primary)}
+  .opt .k{font-weight:700;color:var(--primary-dark);width:22px;flex:none}
+  .opt:disabled{cursor:default}
+  .opt.picked{border-color:var(--primary);background:var(--primary-soft)}
+  .opt.correct{background:var(--green-soft);border-color:var(--green)}
+  .opt.wrong{background:var(--red-soft);border-color:var(--red)}
+  .feedback{margin-top:12px;border-radius:10px;padding:12px;font-size:14.5px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--green-soft);color:var(--green)}
+  .feedback.no{background:var(--red-soft);color:var(--red)}
+  .why{margin-top:8px;color:var(--muted);font-size:14.5px}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--primary-dark)}
+  .timer.late{color:var(--red)}
+  .weak{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}
+  .weak h2{font-size:16px;margin:0 0 8px}
+  .weak button{margin:4px 6px 0 0}
+  .empty{color:var(--muted);padding:8px 0}
+  .result{border-top:1px dashed var(--line);padding:10px 0}
+  footer{margin-top:28px;border-top:1px solid var(--line-strong);padding-top:14px;font-size:13px;color:var(--faint)}
+  @media (max-width:720px){
+    .stats{margin-left:0;width:100%}
+    .top-inner{align-items:flex-start}
+    .stem{font-size:16px}
+    .q{padding:14px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">Prática · Câmara de Cuiabá<small>Analista Legislativo — Tecnologia da Informação</small></div>
+    <nav class="navlinks">
+      <a href="index.html">Plano</a>
+      <a href="discursiva.html">Redação</a>
+    </nav>
+    <div class="stats">
+      <span class="pill">1ª tentativa <b id="s-rate">—</b></span>
+      <span class="pill">Revisão hoje <b id="s-due">0</b></span>
+      <span class="pill">Feitas <b id="s-done">0</b>/<b id="s-total">0</b></span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="fase" id="fase"></p>
+  <h1>Questões para lembrar, não só para ler</h1>
+  <p style="color:var(--muted);margin-top:0">Responda sem consulta. A primeira tentativa é a que conta. O que você erra volta no dia seguinte.</p>
+  <div class="modes" id="modes">
+    <button data-mode="treino" class="active">Treino</button>
+    <button data-mode="revisao">Revisão de hoje</button>
+    <button data-mode="erros">Erros</button>
+    <button data-mode="simulado">Simulado 10</button>
+  </div>
+  <div class="row">
+    <label>Tema <select id="tema"></select></label>
+    <span class="timer" id="timer" hidden>25:00</span>
+    <button class="go" id="next" type="button">Próxima</button>
+    <button class="go" id="end-sim" type="button" hidden>Encerrar simulado</button>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+  <div id="card"></div>
+  <div class="weak" id="weak"></div>
+  <footer>
+    Questões originais de treino, alinhadas ao Anexo V. Não são a prova oficial. O corte da objetiva é 40 pontos, sem zerar área. Específicos valem 1,75 cada. O banco está no Turso <b>cmc-analista</b> e nesta página, para estudar sem internet.
+  </footer>
+</main>
+<script src="banco.js"></script>
+<script>
+(function(){
+  "use strict";
+  var KEY = "cmc-ti-pratica-v2";
+  var OLD = "cmc-ti-pratica-v1";
+  var letters = ["A","B","C","D"];
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  if (!Object.keys(state).length) {
+    try {
+      var prev = JSON.parse(localStorage.getItem(OLD) || "{}") || {};
+      Object.keys(prev).forEach(function(id){
+        var p = prev[id];
+        if (!p) return;
+        state[id] = { firstChoice:p.choice, firstCorrect:!!p.correct, lastChoice:p.choice, lastCorrect:!!p.correct, box:p.correct?2:1, next:shift(p.correct?3:1) };
+      });
+    } catch (e2) {}
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function ymd(d){
+    var z = new Date(d.getTime() - d.getTimezoneOffset()*60000);
+    return z.toISOString().slice(0,10);
+  }
+  function today(){ return ymd(new Date()); }
+  function shift(days){
+    var d = new Date();
+    d.setDate(d.getDate()+days);
+    return ymd(d);
+  }
+  function faseTexto(){
+    var t = today();
+    if (t <= "2026-12-06") return "Fase 1, até 06/12: tópicos 01 a 07, Lei Orgânica e Regimento. Marcar checklist não substitui acertar questão.";
+    if (t <= "2026-12-15") return "Fase 2, até 15/12: tópicos 08 a 13, Estatuto, Plano de Cargos e uma redação na semana.";
+    if (t < "2026-12-20") return "Fase 3: simulado com tempo e só o que você errou. Na véspera, não comece matéria nova.";
+    return "Prova em 20/12, de manhã, 4h30. Revise erros e descanse.";
+  }
+  document.getElementById("fase").textContent = faseTexto();
+
+  var mode = "treino";
+  var topic = "all";
+  var cursor = 0;
+  var sim = null;
+
+  var tema = document.getElementById("tema");
+  var opt0 = document.createElement("option");
+  opt0.value = "all"; opt0.textContent = "Todos os temas";
+  tema.appendChild(opt0);
+  TOPICOS.forEach(function(t){
+    var o = document.createElement("option");
+    o.value = t.id; o.textContent = t.nome;
+    tema.appendChild(o);
+  });
+    tema.addEventListener("change", function(){ topic = tema.value; cursor = 0; stopTimer(); sim = null; revealed = {}; mode = "treino"; document.querySelectorAll("#modes button").forEach(function(x){ x.classList.toggle("active", x.dataset.mode === "treino"); }); rebuild(); render(); });
+
+  var fila = [];
+  var revealed = {};
+  function rebuild(){
+    fila = mode === "simulado" && sim ? sim.items.slice() : list();
+    if (cursor >= fila.length) cursor = 0;
+  }
+  document.getElementById("modes").addEventListener("click", function(ev){
+    var b = ev.target.closest("button");
+    if (!b) return;
+    stopTimer();
+    mode = b.dataset.mode;
+    cursor = 0;
+    sim = null;
+    revealed = {};
+    if (mode === "simulado") startSim();
+    document.querySelectorAll("#modes button").forEach(function(x){ x.classList.toggle("active", x === b); });
+    rebuild();
+    render();
+  });
+
+  function pool(){
+    return BANCO.filter(function(q){ return topic === "all" || q.topic === topic; });
+  }
+  function due(q){
+    var s = state[q.id];
+    return s && s.next && s.next <= today();
+  }
+  function list(){
+    var base = pool();
+    if (mode === "revisao") return base.filter(due);
+    if (mode === "erros") return base.filter(function(q){ var s = state[q.id]; return s && s.firstCorrect === false; });
+    if (mode === "simulado") return sim ? sim.items : [];
+    return base;
+  }
+  function startSim(){
+    var src = pool().slice();
+    for (var i = src.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i+1));
+      var tmp = src[i]; src[i] = src[j]; src[j] = tmp;
+    }
+    sim = { items: src.slice(0, Math.min(10, src.length)), answers: {}, left: 25*60, done: false, timer: null };
+    tick();
+    sim.timer = setInterval(tick, 1000);
+  }
+  function tick(){
+    if (!sim || sim.done) return;
+    sim.left -= (sim._armed ? 1 : 0);
+    sim._armed = true;
+    var el = document.getElementById("timer");
+    var m = Math.max(0, sim.left);
+    el.textContent = String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+    el.classList.toggle("late", m < 60);
+    if (sim.left <= 0) finishSim();
+  }
+  function stopTimer(){
+    if (sim && sim.timer) { clearInterval(sim.timer); sim.timer = null; }
+  }
+  function answer(q, choice){
+    var correct = choice === q.key;
+    var s = state[q.id] || {};
+    if (s.firstChoice == null) {
+      s.firstChoice = choice;
+      s.firstCorrect = correct;
+    }
+    s.lastChoice = choice;
+    s.lastCorrect = correct;
+    state[q.id] = s;
+    revealed[q.id] = true;
+    var box = s.box || 0;
+    if (!correct) { s.box = 1; s.next = shift(1); }
+    else {
+      s.box = Math.min(box < 2 ? 2 : box + 1, 4);
+      s.next = shift(s.box === 2 ? 3 : s.box === 3 ? 7 : 14);
+    }
+    save();
+    render();
+  }
+
+  function finishSim(){
+    if (!sim || sim.done) return;
+    sim.done = true;
+    stopTimer();
+    sim.items.forEach(function(q){
+      var choice = sim.answers[q.id];
+      if (!choice) {
+        var blank = state[q.id] || {};
+        blank.box = 1;
+        blank.next = shift(1);
+        blank.lastCorrect = false;
+        state[q.id] = blank;
+        return;
+      }
+      var correct = choice === q.key;
+      var s = state[q.id] || {};
+      if (s.firstChoice == null) { s.firstChoice = choice; s.firstCorrect = correct; }
+      s.lastChoice = choice;
+      s.lastCorrect = correct;
+      state[q.id] = s;
+      if (!correct) { s.box = 1; s.next = shift(1); }
+      else {
+        var box = s.box || 0;
+        s.box = Math.min(box < 2 ? 2 : box + 1, 4);
+        s.next = shift(s.box === 2 ? 3 : s.box === 3 ? 7 : 14);
+      }
+    });
+    save();
+    render();
+  }
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function render(){
+    var items = fila;
+    var card = document.getElementById("card");
+    var endBtn = document.getElementById("end-sim");
+    var timer = document.getElementById("timer");
+    endBtn.hidden = mode !== "simulado" || !sim || sim.done;
+    timer.hidden = mode !== "simulado" || !sim;
+    if (mode !== "simulado") stopTimer();
+    if (cursor >= items.length) cursor = 0;
+
+    var doneIds = BANCO.filter(function(q){ return state[q.id] && state[q.id].firstChoice; });
+    var acc = doneIds.filter(function(q){ return state[q.id].firstCorrect; });
+    document.getElementById("s-done").textContent = doneIds.length;
+    document.getElementById("s-total").textContent = BANCO.length;
+    document.getElementById("s-rate").textContent = doneIds.length ? Math.round(acc.length / doneIds.length * 100) + "%" : "—";
+    document.getElementById("s-due").textContent = BANCO.filter(due).length;
+    document.getElementById("bar").style.width = (items.length ? ((mode==="simulado" && sim && !sim.done ? Object.keys(sim.answers).length : Math.min(cursor+1, items.length)) / items.length * 100) : 0) + "%";
+
+    if (mode === "simulado" && sim && sim.done) {
+      var hits = sim.items.filter(function(q){ return sim.answers[q.id] === q.key; }).length;
+      var html = "<div class='q'><h2 style='margin:0 0 8px'>" + hits + " de " + sim.items.length + " no simulado</h2>";
+      html += "<p class='empty'>Na prova, 10 questões de específicos valem 17,5 pontos. O corte da objetiva é 40, e nenhuma área pode zerar.</p>";
+      sim.items.forEach(function(q, i){
+        var choice = sim.answers[q.id];
+        var ok = choice === q.key;
+        html += "<div class='result'><b>Q" + (i+1) + " · " + (!choice ? "em branco" : ok ? "certo" : "errado") + "</b> — gabarito " + q.key;
+        html += "<div class='why'>" + esc(q.why) + "</div></div>";
+      });
+      html += "<button class='go' id='again' type='button'>Novo simulado</button></div>";
+      card.innerHTML = html;
+      document.getElementById("again").addEventListener("click", function(){ startSim(); rebuild(); render(); });
+      weak();
+      return;
+    }
+
+    if (!items.length) {
+      card.innerHTML = "<p class='empty'>" + (mode === "revisao" ? "Nada vencido hoje. Faça treino novo ou descanse este bloco." : mode === "erros" ? "Ainda não há erro neste tema." : "Sem questões neste filtro.") + "</p>";
+      weak();
+      return;
+    }
+
+    var q = items[cursor];
+    var saved = state[q.id];
+    var locked = mode !== "simulado" && saved && saved.lastChoice && mode !== "revisao" && mode !== "erros";
+    if (mode === "revisao" || mode === "erros") locked = false;
+    var shown = (mode === "treino" && saved && saved.lastChoice) || ((mode === "revisao" || mode === "erros") && revealed[q.id]);
+    var html = "<article class='q'>";
+    html += "<div class='meta'><span class='tag'>" + (cursor+1) + "/" + items.length + "</span><span class='tag'>" + esc(q.tag) + "</span>";
+    html += "<span class='tag " + (q.level === "fácil" ? "easy" : "med") + "'>" + esc(q.level) + "</span></div>";
+    html += "<div class='stem'>" + esc(q.q) + "</div><div class='opts'>";
+    q.opts.forEach(function(text, i){
+      var id = letters[i];
+      var cls = "opt";
+      var picked = mode === "simulado" && sim && sim.answers[q.id] === id;
+      if (picked) cls += " picked";
+      if (shown) {
+        if (id === q.key) cls += " correct";
+        else if (saved && id === saved.lastChoice) cls += " wrong";
+      }
+      html += "<button class='" + cls + "' data-opt='" + id + "'><span class='k'>" + id + "</span><span>" + esc(text) + "</span></button>";
+    });
+    html += "</div>";
+    if (shown) {
+      var ok = saved.lastCorrect;
+      html += "<div class='feedback show " + (ok ? "ok" : "no") + "'><b>" + (ok ? "Certo." : "Errado. Gabarito: " + q.key + ".") + "</b>";
+      html += "<div class='why'>" + esc(q.why) + "</div></div>";
+    }
+    html += "</article>";
+    card.innerHTML = html;
+    card.querySelectorAll(".opt").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var choice = btn.dataset.opt;
+        if (mode === "simulado" && sim && !sim.done) {
+          sim.answers[q.id] = choice;
+          render();
+          return;
+        }
+        if (mode === "treino" && state[q.id] && state[q.id].lastChoice) return;
+        answer(q, choice);
+      });
+    });
+    weak();
+  }
+
+  function weak(){
+    var box = document.getElementById("weak");
+    var lines = [];
+    TOPICOS.forEach(function(t){
+      var qs = BANCO.filter(function(q){ return q.topic === t.id && state[q.id] && state[q.id].firstChoice; });
+      if (qs.length < 2) return;
+      var hit = qs.filter(function(q){ return state[q.id].firstCorrect; }).length;
+      var rate = hit / qs.length;
+      if (rate < 0.7) lines.push({ id:t.id, nome:t.nome, rate:Math.round(rate*100), n:qs.length });
+    });
+    lines.sort(function(a,b){ return a.rate - b.rate; });
+    if (!lines.length) { box.innerHTML = "<h2>Temas fracos</h2><p class='empty'>Ainda sem tema abaixo de 70% com pelo menos 2 respostas. Continue o treino.</p>"; return; }
+    var html = "<h2>Volte primeiro nestes temas</h2>";
+    lines.forEach(function(l){
+      html += "<button class='go' data-topic='" + l.id + "' type='button'>" + esc(l.nome) + " · " + l.rate + "%</button>";
+    });
+    box.innerHTML = html;
+    box.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){
+        topic = b.dataset.topic;
+        tema.value = topic;
+        mode = "treino";
+        cursor = 0;
+        document.querySelectorAll("#modes button").forEach(function(x){ x.classList.toggle("active", x.dataset.mode === "treino"); });
+        stopTimer();
+        sim = null;
+        rebuild();
+        render();
+        window.scrollTo(0,0);
+      });
+    });
+  }
+
+  document.getElementById("next").addEventListener("click", function(){
+    if (!fila.length) return;
+    cursor = (cursor + 1) % fila.length;
+    render();
+  });
+  document.getElementById("end-sim").addEventListener("click", finishSim);
+  document.addEventListener("keydown", function(ev){
+    if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA" || ev.target.tagName === "SELECT")) return;
+    var map = { a:"A", b:"B", c:"C", d:"D", "1":"A", "2":"B", "3":"C", "4":"D" };
+    var choice = map[(ev.key || "").toLowerCase()];
+    if (!choice) return;
+    var btn = document.querySelector(".opt[data-opt='" + choice + "']");
+    if (btn) btn.click();
+  });
+  rebuild();
+  render();
+})();
+</script>
+</body>
+</html>

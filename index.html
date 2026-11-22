@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano de Estudos — Analista Legislativo · TI · Câmara Municipal de Cuiabá-MT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314506b'/%3E%3Cpath d='M9 22V10h3v9h8v3H9zm5-9 6 6-2.2 2.2L12 15.2z' fill='%23f4f8fa'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#edf1f4; --surface:#ffffff; --surface-2:#f6f9fa;
+    --ink:#18242e; --muted:#51626f; --faint:#7c8a95;
+    --line:#d8e0e6; --line-strong:#bcc9d2;
+    --primary:#14506b; --primary-dark:#0e3a4e; --primary-soft:#e3eef2;
+    --green:#1d6b4f; --green-soft:#e4f1ea;
+    --amber:#96580f; --amber-soft:#f8ecda;
+    --red:#a83a32; --red-soft:#f7e6e3;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px 90px}
+  h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;color:var(--ink);line-height:1.25;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12.5px;letter-spacing:.02em}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* top nav */
+  header.nav{position:sticky;top:0;z-index:30;background:rgba(237,241,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:1060px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .brand{font-family:"Source Serif 4",serif;font-weight:700;font-size:15.5px;color:var(--primary-dark);max-width:200px;line-height:1.25}
+  .brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:11px;color:var(--faint)}
+  nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;max-width:100%}
+  nav.tabs button,nav.tabs a{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);
+    font:500 13px "IBM Plex Sans",sans-serif;padding:8px 12px;border-radius:999px;cursor:pointer;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+  nav.tabs button:hover,nav.tabs a:hover{background:var(--primary-soft);color:var(--primary-dark)}
+  nav.tabs button.active{background:var(--primary);color:#fff}
+  .view{display:none;padding-top:26px;scroll-margin-top:84px}
+  .view.active{display:block}
+
+  /* hero */
+  .hero{padding:30px 0 8px}
+  .hero .kicker{color:var(--primary);font-weight:600;margin-bottom:10px}
+  .hero h1{font-size:clamp(26px,4.2vw,38px);font-weight:700;max-width:22ch}
+  .hero p.lead{color:var(--muted);max-width:62ch;margin:14px 0 0;font-size:16px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 10px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px}
+  .stat .v{font-family:"Source Serif 4",serif;font-weight:700;font-size:22px;color:var(--primary-dark);line-height:1.2}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .stat .s{font-size:11.5px;color:var(--faint);margin-top:2px}
+
+  /* generic blocks */
+  section.block{margin-top:34px}
+  .block-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:16px;flex-wrap:wrap}
+  .block-head h2{font-size:22px;font-weight:700}
+  .block-head .hint{color:var(--faint);font-size:12.5px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .card + .card{margin-top:14px}
+  .card h3{font-size:16.5px;margin-bottom:8px}
+  .card h4{font-size:14.5px;margin:14px 0 6px;color:var(--primary-dark)}
+  .muted{color:var(--muted)}
+  ul.tight{margin:8px 0 0;padding-left:20px}
+  ul.tight li{margin:5px 0}
+  .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary-dark);margin:2px 4px 2px 0}
+  .tag.green{background:var(--green-soft);color:var(--green)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.red{background:var(--red-soft);color:var(--red)}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;table-layout:fixed}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13.5px;overflow-wrap:break-word}
+  th{background:var(--primary-soft);color:var(--primary-dark);font-weight:600;font-size:12.5px}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .table-scroll{overflow-x:auto}
+
+  /* strategy callouts */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid-2>*,.card,.stat,.callout,.topic{min-width:0}
+  .callout{border-left:3px solid var(--primary);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;padding:14px 16px}
+  .callout.green{border-left-color:var(--green)}
+  .callout.amber{border-left-color:var(--amber)}
+  .callout p{margin:6px 0 0}
+  .callout h3{font-size:15px}
+
+  /* program topic cards with checklist */
+  .topic{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+  .topic summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 18px}
+  .topic summary::-webkit-details-marker{display:none}
+  .topic .num{font-family:"IBM Plex Mono",monospace;color:var(--primary);font-weight:500;min-width:2.2em;padding-top:2px}
+  .topic summary .t{font-weight:600;font-size:14.5px;flex:1;min-width:0}
+  .topic summary .meta{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);white-space:nowrap;padding-top:3px}
+  .topic .body{padding:2px 18px 16px 18px;border-top:1px dashed var(--line)}
+  .topic .body .sub{margin:10px 0 4px;font-size:13px;color:var(--muted)}
+  label.task{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:7px;font-size:14px;cursor:pointer}
+  label.task:hover{background:var(--surface-2)}
+  label.task input{margin-top:4px;accent-color:var(--green);width:15px;height:15px;flex:none}
+  label.task.done span{color:var(--faint);text-decoration:line-through}
+  .tabbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+  .tabbar button{border:1px solid var(--line);background:var(--surface);color:var(--muted);font:500 13px "IBM Plex Sans",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .tabbar button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .prog-pane{display:none}
+  .prog-pane.active{display:block}
+  .prog-head-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 12px;flex-wrap:wrap}
+  .counter{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--green);background:var(--green-soft);padding:3px 10px;border-radius:999px}
+
+  /* timeline */
+  .timeline{display:grid;grid-template-columns:120px 26px 1fr;gap:0 14px}
+  .tl-date{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--primary-dark);padding-top:3px;text-align:right}
+  .tl-axis{position:relative;justify-self:center;width:100%}
+  .tl-axis::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line-strong);transform:translateX(-50%)}
+  .tl-dot{position:relative;z-index:1;width:13px;height:13px;border-radius:50%;background:var(--primary);border:3px solid var(--bg);margin:6px auto 0}
+  .tl-body{padding:0 0 22px 4px}
+  .tl-body h3{font-size:15.5px;margin-bottom:4px}
+  .tl-body p{margin:4px 0;color:var(--muted);font-size:13.8px}
+  .tl-body .chips{margin-top:6px}
+
+  /* today list */
+  .today{counter-reset:passo}
+  .today .step{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .today .step:last-child{border-bottom:none}
+  .today .n{counter-increment:passo;flex:none;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:13px}
+  .today .n::before{content:counter(passo)}
+  .today .st h4{font-size:14.5px}
+  .today .st p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+
+  .note{font-size:12.5px;color:var(--faint)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  footer.foot{margin-top:50px;border-top:1px solid var(--line-strong);padding-top:18px;color:var(--faint);font-size:12.5px}
+  .topic summary{flex-wrap:wrap}
+  label.task input{width:18px;height:18px}
+  @media (max-width:860px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid-2{grid-template-columns:1fr}
+    .nav-inner{flex-direction:column;align-items:stretch;gap:8px}
+    nav.tabs{margin-left:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+    nav.tabs button,nav.tabs a{flex:0 0 auto}
+    .brand{max-width:none}
+    .tabbar{flex-wrap:nowrap;overflow-x:auto}
+    .tabbar button{flex:0 0 auto;min-height:40px}
+    .timeline{grid-template-columns:1fr}
+    .tl-date{text-align:left;padding-top:14px}
+    .tl-axis{display:none}
+    .tl-body{border-left:3px solid var(--primary);padding:0 0 16px 12px}
+    .topic summary .meta{margin-left:0;white-space:normal}
+    table{table-layout:auto;min-width:560px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px 72px}
+    .stats{grid-template-columns:1fr}
+    .nav-inner{padding:8px 14px}
+    th,td{padding:8px 9px;font-size:12.5px}
+    .hero{padding-top:18px}
+  }
+  @media print{
+    header.nav{position:static}
+    .view{display:block!important}
+    .tabbar,nav.tabs{display:none}
+    body{background:#fff;font-size:12px}
+    .card,.topic,table{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">Plano de Estudos · Câmara Cuiabá<small>Analista Legislativo — Tecnologia da Informação · Edital nº 001/2026-CMC</small></div>
+    <nav class="tabs" id="tabs">
+      <button data-view="visao" class="active">Visão geral</button>
+      <button data-view="programa">Programa de estudos</button>
+      <button data-view="cronograma">Cronograma</button>
+      <button data-view="discursiva">Discursiva e títulos</button>
+      <button data-view="fontes">Fontes e leis</button>
+      <a href="pratica-ti.html">Praticar</a>
+      <a href="discursiva.html">Redação</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= VIEW: VISAO GERAL ================= -->
+<section class="view active" id="view-visao">
+  <div class="hero">
+    <div class="kicker">Concurso Público · Câmara Municipal de Cuiabá-MT · Banca: Instituto Selecon</div>
+    <h1>Analista Legislativo — especialidade Tecnologia da Informação</h1>
+    <p class="lead">Plano de estudo baseado diretamente no Edital nº 001/2026-CMC (consolidado com a Retificação nº 01/2026). O peso maior da objetiva está nos Conhecimentos Específicos de TI; o plano organiza o programa do Anexo V em eixos, etapas e checklists.</p>
+    <div class="callout green" style="margin-top:16px">
+      <h3>O que faz passar</h3>
+      <p>Marcar o checklist não mede acerto. Todo dia: responda sem consulta, no dia seguinte revise só o que errou e, na reta final, faça simulado com tempo. A discursiva zera com menos de 20 linhas.</p>
+      <p><a href="pratica-ti.html">Abrir o banco de prática</a> · <a href="discursiva.html">Treinar a redação</a></p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">20/12/2026</div><div class="l">Prova objetiva e discursiva (domingo, turno da manhã)</div><div class="s">Cuiabá-MT · 4h30 de prova</div></div>
+    <div class="stat"><div class="v">70 de 100 pts</div><div class="l">Conhecimentos Específicos na objetiva</div><div class="s">40 questões × R$ 1,75</div></div>
+    <div class="stat"><div class="v">5 vagas + CR</div><div class="l">4 ampla concorrência · 1 negros/índios</div><div class="s">Cadastro de reserva para as demais</div></div>
+    <div class="stat"><div class="v">R$ 7.070,51</div><div class="l">Vencimento inicial · 30h semanais</div><div class="s">+ auxílio-alimentação R$ 1.500 + auxílio-saúde R$ 1.000</div></div>
+  </div>
+
+  <section class="block">
+    <div class="block-head"><h2>Estrutura das etapas e pontuação</h2><span class="hint">Itens 4, 9.1, 9.2 e 12 do edital</span></div>
+    <div class="table-scroll">
+    <table>
+      <colgroup><col style="width:24%"><col style="width:38%"><col style="width:12%"><col style="width:13%"><col style="width:13%"></colgroup>
+      <thead><tr><th>Etapa / área</th><th>Disciplinas</th><th class="num">Questões</th><th class="num">Pts/q</th><th class="num">Total</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="3">Prova objetiva<br><span class="note">eliminatória e classificatória</span></td>
+          <td>Conhecimentos Básicos: Língua Portuguesa · Raciocínio Lógico e Matemático · Noções de Informática</td><td class="num">15</td><td class="num">1,00</td><td class="num">15,0</td></tr>
+        <tr><td>Conhecimentos Gerais: História e Geografia de MT · Ética e Filosofia · Relações Interpessoais · Noções de Administração Pública</td><td class="num">15</td><td class="num">1,00</td><td class="num">15,0</td></tr>
+        <tr><td>Conhecimentos Específicos: Legislação (4 leis) · Disciplina específica do cargo (TI)</td><td class="num">40</td><td class="num">1,75</td><td class="num">70,0</td></tr>
+        <tr><td colspan="2"><strong>Total da prova objetiva</strong></td><td class="num"><strong>70</strong></td><td class="num"></td><td class="num"><strong>100,0</strong></td></tr>
+        <tr><td>Prova discursiva<br><span class="note">2ª etapa · mesmo dia da objetiva</span></td><td>Dissertação sobre conhecimento específico do cargo (20 a 30 linhas); 80 pontos de conteúdo e 20 de correção formal</td><td class="num">—</td><td class="num">—</td><td class="num">100,0</td></tr>
+        <tr><td>Avaliação de títulos<br><span class="note">classificatória · somente nível superior</span></td><td>Doutorado 4,0 · Mestrado 3,0 · Especialização (mín. 360h) 2,0 · máximo de 9,0 pontos</td><td class="num">—</td><td class="num">—</td><td class="num">9,0</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--red)"></i>Habilitação na objetiva: mínimo de 40 pontos e não zerar nenhuma área (item 9.1.5)</span>
+      <span><i style="background:var(--amber)"></i>Habilitação na discursiva: mínimo de 40 pontos (item 9.2.9)</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>Leitura estratégica do certame</h2><span class="hint">prioridades derivadas dos pesos e do critério de desempate</span></div>
+    <div class="grid-2">
+      <div class="callout"><h3>1 · Conhecimentos Específicos de TI é o eixo central</h3>
+        <p>São 40 questões valendo 1,75 ponto cada (70 pontos da objetiva). Além disso, a discursiva cai no conhecimento específico do cargo e o desempate prioriza a nota de Específicos (item 13.2, "d"). Recurso principal de tempo e revisão deve ficar aqui.</p></div>
+      <div class="callout green"><h3>2 · Legislação municipal vale duas vezes</h3>
+        <p>As quatro leis do grupo "Legislação" (Lei Orgânica, Regimento Interno, Estatuto dos Servidores, Plano de Cargos) entram nos Específicos e também ajudam a entender o ambiente da Câmara. São matéria previsível e com alto retorno se estudada em esquemas e repetição.</p></div>
+      <div class="callout amber"><h3>3 · Básicos e Gerais garantem o piso e o desempate</h3>
+        <p>Juntos somam 30 pontos na objetiva e não podem ser zerados. Português, Raciocínio Lógico, Noções de Informática e Administração Pública mantêm-se com prática distribuída ao longo das semanas; História/Geografia de MT e Ética exigem leitura de revisão, não dedicação diária exclusiva.</p></div>
+      <div class="callout"><h3>4 · Discursiva e títulos não podem ser deixados para depois</h3>
+        <p>A discursiva tem corte de 40 pontos e só é corrigida para quem está bem classificado na objetiva; treine a estrutura de dissertação até a semana final. Os títulos (máx. 9,0) são o primeiro critério de desempate depois da idade: se houver pós-graduação na área, já separe a documentação.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>Ficha do cargo (Anexos II, III e IV)</h2></div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <h4>Requisitos para a posse</h4>
+          <ul class="tight">
+            <li>Diploma de curso superior em Engenharia da Computação, Análise de Sistemas, Ciência da Computação, Tecnologia da Informação, Redes de Computadores, Gestão de Redes ou áreas correlatas, reconhecido pelo MEC.</li>
+            <li>Registro nos conselhos de classe quando exigido pela categoria; requisitos do art. 13 da LC nº 93/2003 (idade mínima de 18 anos, quitação eleitoral e militar, aptidão física e mental, entre outros — item 3.1 do edital).</li>
+          </ul>
+          <h4>Atribuições centrais (Anexo IV · art. 4º, § 8º, da LC nº 235/2011)</h4>
+          <ul class="tight">
+            <li>Análise, modelagem e manutenção de sistemas; desenvolvimento de aplicações; suporte aos usuários.</li>
+            <li>Bancos de dados, backup, segurança da informação, controle de acesso e credenciais.</li>
+            <li>Redes e ambientes cliente-servidor; contratos de TI; PDTI e governança; documentação técnica e indicadores.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Datas e procedimentos-chave</h4>
+          <ul class="tight">
+            <li>Inscrições: 29/10/2026 a 30/11/2026, exclusivamente em www.selecon.org.br.</li>
+            <li>Taxa: R$ 120,00 (nível superior); pagamento até 01/12/2026.</li>
+            <li>Provas: 20/12/2026, manhã (cargos de Analista), em Cuiabá-MT; duração de 4h30.</li>
+            <li>Resultado final e homologação; validade de 2 anos, prorrogável por igual período (item 15.2).</li>
+          </ul>
+          <h4>Etapas do concurso (item 4.1)</h4>
+          <ul class="tight">
+            <li>1ª: Prova objetiva (eliminatória e classificatória).</li>
+            <li>2ª: Prova discursiva (eliminatória e classificatória).</li>
+            <li>3ª: Avaliação de títulos (classificatória, somente nível superior).</li>
+          </ul>
+          <p class="note" style="margin-top:10px">A nota final é a soma dos pontos obtidos em todas as etapas (item 13.1). Critérios de desempate: idade (idosos) → títulos → discursiva → Específicos → Gerais → Básicos → função de jurado → idade (item 13.2).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= VIEW: PROGRAMA ================= -->
+<section class="view" id="view-programa">
+  <div class="block-head" style="margin-top:26px"><h2>Programa de estudos — Anexo V do edital</h2><span class="hint">marque os tópicos conforme concluir a revisão; o contador é apenas controle de estudo</span></div>
+  <div class="prog-head-row">
+    <div class="tabbar" id="prog-tabs">
+      <button data-pane="p-ti" class="active">Específica · TI (peso 70)</button>
+      <button data-pane="p-leg">Legislação</button>
+      <button data-pane="p-comp">Direito e Adm. Pública</button>
+      <button data-pane="p-cg">Conhecimentos Gerais</button>
+      <button data-pane="p-bas">Conhecimentos Básicos</button>
+    </div>
+    <span class="counter" data-count="geral">0/0 concluídos</span>
+  </div>
+
+  <!-- ===== TI ===== -->
+  <div class="prog-pane active" id="p-ti">
+    <div class="prog-head-row"><span class="mono" style="color:var(--muted)">13 tópicos do programa "Analista Legislativo – Tecnologia da Informação"</span><span class="counter" data-count="ti">0/0</span></div>
+
+    <details class="topic" open>
+      <summary><span class="num">01</span><span class="t">Fundamentos de computação, arquitetura de computadores e sistemas de informação</span><span class="meta" data-count="ti1"></span></summary>
+      <div class="body">
+        <p class="sub">Hardware e representação</p>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti1a"><span>Componentes: CPU (registradores, clock, ciclo de instrução), memórias cache/RAM/ROM/secundárias, barramentos, dispositivos de entrada, saída e armazenamento.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti1b"><span>Representação de dados: bits e bytes, conversões binário/decimal/hexadecimal, ASCII e Unicode, unidades de capacidade.</span></label>
+        <p class="sub">Arquiteturas e sistemas de informação</p>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti1c"><span>Arquitetura von Neumann; RISC vs. CISC; modelos cliente-servidor; nuvem (IaaS, PaaS, SaaS); thin e thick client.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti1d"><span>Tipos de sistemas de informação (transacionais, gerenciais, apoio à decisão, executivos); ERP, SGD e BI; ciclo de vida de sistemas.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">02</span><span class="t">Lógica de programação, algoritmos, estruturas de dados e programação orientada a objetos</span><span class="meta" data-count="ti2"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti2a"><span>Algoritmos, pseudocódigo e fluxogramas; variáveis, atribuição e estruturas de controle (sequência, seleção, repetição).</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti2b"><span>Estruturas de dados: vetores e matrizes, listas, pilhas, filas, árvores e tabelas hash (características e usos).</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti2c"><span>POO: classe e objeto, atributos e métodos, encapsulamento, herança, polimorfismo, abstração e interfaces.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti2d"><span>Leitura de pseudocódigo e testes de mesa (trace); noções de uma linguagem procedural e de SQL.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">03</span><span class="t">Engenharia de software: análise e modelagem, requisitos, documentação, testes, manutenção e ágeis</span><span class="meta" data-count="ti3"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti3a"><span>Levantamento e documentação de requisitos: funcionais, não funcionais, elicitação e rastreabilidade.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti3b"><span>Modelagem: análise de sistemas e UML (casos de uso, classes, sequência, atividade, estado).</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti3c"><span>Testes: unidade, integração, sistema, aceite e regressão; caixa branca e caixa preta; manutenção corretiva, adaptativa e perfectiva.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti3d"><span>Metodologias: cascata vs. ágeis; Scrum (papéis, eventos, artefatos), Kanban e XP; backlog e incremento.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">04</span><span class="t">Desenvolvimento de aplicações web e APIs: HTML, CSS, JavaScript, serviços web e REST</span><span class="meta" data-count="ti4"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti4a"><span>HTML semântico, estrutura de documentos e formulários; CSS: seletores, box model, posicionamento e responsividade.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti4b"><span>JavaScript: variáveis, funções, manipulação do DOM e eventos; noções de assincronismo.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti4c"><span>HTTP: métodos, códigos de status e cabeçalhos; arquitetura REST: recursos, verbos, JSON e estado stateless; noções de serviços SOAP/XML.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti4d"><span>Autenticação em aplicações web: sessão, token, JWT e CORS; ferramentas de teste de API (Postman/Insomnia).</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">05</span><span class="t">Banco de dados: modelagem relacional, SQL, administração, integridade, disponibilidade, backup e recuperação</span><span class="meta" data-count="ti5"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti5a"><span>Modelagem conceitual (MER), lógica e física; normalização (1ª, 2ª e 3ª formas; BCNF); chaves primárias, estrangeiras e candidatas.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti5b"><span>SQL: DDL (CREATE, ALTER, DROP) e DML (SELECT, INSERT, UPDATE, DELETE); junções INNER/LEFT/RIGHT; agregações, GROUP BY e HAVING; subconsultas e views.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti5c"><span>Administração: propriedades ACID, índices, permissões e integridade referencial; backups full, diferencial e incremental; restauração.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti5d"><span>Principais SGBDs (MySQL, PostgreSQL, SQL Server, SQLite) e noções de bancos NoSQL.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">06</span><span class="t">Redes de computadores: modelos OSI e TCP/IP, protocolos, endereçamento IP, equipamentos, cabeamento e serviços</span><span class="meta" data-count="ti6"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti6a"><span>Modelo OSI (7 camadas) e pilha TCP/IP; protocolos TCP, UDP, IP, ICMP, HTTP/HTTPS, DNS, DHCP, SMTP, POP3, IMAP, FTP/SFTP e NTP.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti6b"><span>Endereçamento IPv4: máscara, CIDR, classes e faixas privadas; noções de IPv6; NAT e VLAN.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti6c"><span>Equipamentos: hub, switch, roteador, access point e firewall; cabeamento estruturado (par trançado, categorias, fibra óptica); topologias de rede.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti6d"><span>Serviços de rede e administração de ambientes cliente-servidor: diretório LDAP/Active Directory, compartilhamentos, impressão e monitoramento básico.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">07</span><span class="t">Sistemas operacionais Windows e Linux: instalação, configuração, administração, usuários, permissões, serviços e backup</span><span class="meta" data-count="ti7"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti7a"><span>Windows: instalação, usuários e grupos, permissões NTFS, compartilhamentos, serviços, noções de GPO, linhas de comando cmd/PowerShell e atualizações.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti7b"><span>Linux: distribuições, hierarquia de diretórios, permissões (chmod/chown), usuários e grupos, systemd/serviços, shell Bash e comandos essenciais.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti7c"><span>Rotinas de backup e restauração em ambos os sistemas; noções de virtualização e containers leves.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">08</span><span class="t">Segurança da informação: políticas, identidades e acessos, criptografia, certificados, firewall, vulnerabilidades, incidentes e ISO/IEC 27001/27002</span><span class="meta" data-count="ti8"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti8a"><span>Pilares (confidencialidade, integridade, disponibilidade, autenticidade, irretratabilidade); política de segurança da informação e classificação de ativos.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti8b"><span>Gestão de identidades e acessos: IAM, SSO, autenticação multifator, RBAC, MAC e DAC.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti8c"><span>Criptografia simétrica e assimétrica, funções hash, assinatura digital; PKI e certificados digitais (e-CPF/e-CNPJ).</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti8d"><span>Ameaças: vírus, malware, ransomware, phishing e engenharia social; firewall, antivírus/EDR, logs e SIEM.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti8e"><span>Análise de vulnerabilidades e testes de intrusão (escopo, autorização e ética); resposta a incidentes: prevenir, identificar, conter, erradicar, recuperar e lições aprendidas.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti8f"><span>ABNT NBR ISO/IEC 27001 (SGSI) e 27002 (controles); noções de COBIT e frameworks NIST.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">09</span><span class="t">Governança e gestão de TI: planejamento estratégico, PDTI, serviços, projetos, riscos e indicadores</span><span class="meta" data-count="ti9"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti9a"><span>Alinhamento TI e negócio; Plano Diretor de Tecnologia da Informação (PDTI): diagnóstico, diretrizes, plano de ações e indicadores.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti9b"><span>Gestão de serviços com ITIL 4: service desk, incidentes, problemas, mudanças, catálogo de serviços e SLA.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti9c"><span>Gestão de projetos: ciclo de vida, escopo, prazo, custo, qualidade, riscos e partes interessadas; método tradicional e ágeis.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti9d"><span>Gestão de riscos de TI: identificação, análise qualitativa e quantitativa, tratamento e monitoramento; KPIs e indicadores de desempenho.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">10</span><span class="t">Controle de versões, integração contínua, entrega contínua e conteinerização</span><span class="meta" data-count="ti10"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti10a"><span>Git: repositório, commits, branches, merge, push/pull, tags e stash; GitHub/GitLab; fluxos GitFlow e GitHub Flow.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti10b"><span>CI/CD: pipeline de build, testes automatizados, integração contínua, entrega e deploy contínuos.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti10c"><span>Docker: imagens, containers, Dockerfile, volumes e rede; Docker Compose; noções de orquestração com Kubernetes.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">11</span><span class="t">Análise de dados, visualização de informações e Business Intelligence</span><span class="meta" data-count="ti11"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti11a"><span>Dados, informação e conhecimento; ETL/ELT; modelagem dimensional (estrela e floco de neve); SQL analítica.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti11b"><span>Dashboards e visualização: tipos de gráfico, indicadores e painéis; ferramentas (Excel avançado, Power BI, Tableau e alternativas livres).</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti11c"><span>Estatística descritiva aplicada: média, mediana, moda, variância e desvio padrão; leitura de tabelas e gráficos.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">12</span><span class="t">Contratação e gestão de soluções de TI na Administração Pública, incluindo a Lei nº 14.133/2021</span><span class="meta" data-count="ti12"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti12a"><span>Lei nº 14.133/2021: princípios licitatórios, modalidades (pregão eletrônico, concorrência, dispensa e inexigibilidade) e fases do procedimento.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti12b"><span>Contratos administrativos: gestão e fiscalização, termos aditivos, penalidades e ata de registro de preços; termo de referência/estudo técnico para soluções de TI.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti12c"><span>Governança de contratos de TI: segurança da informação, pagamento por resultado, acompanhamento de fornecedores e indicadores de qualidade.</span></label>
+      </div>
+    </details>
+
+    <details class="topic">
+      <summary><span class="num">13</span><span class="t">LGPD (Lei nº 13.709/2018), LAI (Lei nº 12.527/2011), segurança de dados na Administração Pública e suporte técnico</span><span class="meta" data-count="ti13"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="ti" id="ti13a"><span>LGPD: dados pessoais e sensíveis, bases legais, controlador, operador e encarregado (DPO), direitos do titular e sanções previstas.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti13b"><span>Lei de Acesso à Informação (Lei nº 12.527/2011): transparência ativa e passiva, pedidos de acesso e deveres dos agentes públicos.</span></label>
+        <label class="task"><input type="checkbox" data-g="ti" id="ti13c"><span>Suporte técnico: service desk e níveis de atendimento (L1–L3), abertura e gestão de chamados, SLA, capacitação de usuários, documentação técnica e base de conhecimento.</span></label>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== LEGISLAÇÃO ===== -->
+  <div class="prog-pane" id="p-leg">
+    <div class="prog-head-row"><span class="mono" style="color:var(--muted)">Legislação para todos os cargos de nível superior (Conhecimentos Específicos)</span><span class="counter" data-count="leg">0/0</span></div>
+    <details class="topic" open>
+      <summary><span class="num">L1</span><span class="t">Lei Orgânica do Município de Cuiabá-MT</span><span class="meta" data-count="leg1"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="leg" id="leg1a"><span>Divisão dos Poderes e competências do Município; organização político-administrativa.</span></label>
+        <label class="task"><input type="checkbox" data-g="leg" id="leg1b"><span>Estrutura e funções da Câmara Municipal; processo legislativo municipal e emendas à Lei Orgânica.</span></label>
+        <label class="task"><input type="checkbox" data-g="leg" id="leg1c"><span>Direitos, deveres e regime dos servidores públicos municipais; finanças, orçamento e controle externo no nível municipal.</span></label>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="num">L2</span><span class="t">Regimento Interno da Câmara Municipal de Cuiabá (Resolução nº 08, de 15 de dezembro de 2016)</span><span class="meta" data-count="leg2"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="leg" id="leg2a"><span>Mesa Diretora: composição, atribuições e eleição; Plenário e Sessões (ordinárias, extraordinárias, solenes, especiais).</span></label>
+        <label class="task"><input type="checkbox" data-g="leg" id="leg2b"><span>Comissões permanentes e temporárias; proposições, tramitação e técnica legislativa.</span></label>
+        <label class="task"><input type="checkbox" data-g="leg" id="leg2c"><span>Atos da Mesa, vereador e órgãos da Câmara; serviços administrativos e controle dos atos da Mesa (art. 34, II, "f", citado no edital).</span></label>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="num">L3</span><span class="t">Lei Complementar nº 93, de 23 de junho de 2003 — Estatuto dos Servidores do Município de Cuiabá</span><span class="meta" data-count="leg3"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="leg" id="leg3a"><span>Cargo, emprego e função pública; provimento, vacância e remoção (arts. 13 e seguintes citados no edital).</span></label>
+        <label class="task"><input type="checkbox" data-g="leg" id="leg3b"><span>Direitos, vantagens e remuneração; deveres e proibições; regime disciplinar e penalidades.</span></label>
+        <label class="task"><input type="checkbox" data-g="leg" id="leg3c"><span>Requisitos para investidura (item 3.1 do edital); acumulação lícita de cargos; licenças e aposentadoria no Estatuto.</span></label>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="num">L4</span><span class="t">Lei Complementar nº 235, de 3 de junho de 2011 — Plano de Cargos, Carreiras e Vencimentos da Câmara, com as alterações da LC nº 609/2026</span><span class="meta" data-count="leg4"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="leg" id="leg4a"><span>Estrutura da carreira e códigos de cargos (CNS 03); tabela de vencimentos e jornada de 30 horas semanais.</span></label>
+        <label class="task"><input type="checkbox" data-g="leg" id="leg4b"><span>Cargos criados pela LC nº 609/2026, incluindo Analista Legislativo – Tecnologia da Informação (art. 4º, § 8º); atribuições do Anexo IV do edital.</span></label>
+        <label class="task"><input type="checkbox" data-g="leg" id="leg4c"><span>Evolução funcional, avaliação de desempenho e enquadramento no plano; auxílios alimentação e saúde.</span></label>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== COMPLEMENTO ===== -->
+  <div class="prog-pane" id="p-comp">
+    <div class="prog-head-row"><span class="mono" style="color:var(--muted)">Programa "Analista Legislativo" — noções de Direito Administrativo, Direito Constitucional e Administração Pública (reforço de alta frequência em concursos de nível superior)</span><span class="counter" data-count="comp">0/0</span></div>
+    <details class="topic" open>
+      <summary><span class="num">C1</span><span class="t">Noções de Direito Administrativo</span><span class="meta" data-count="comp1"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="comp" id="comp1a"><span>Princípios da Administração Pública (expressos e implícitos); administração direta e indireta (autarquias, fundações, empresas públicas, sociedades de economia mista).</span></label>
+        <label class="task"><input type="checkbox" data-g="comp" id="comp1b"><span>Atos administrativos (conceito, requisitos, atributos, espécies e invalidação); poderes administrativos.</span></label>
+        <label class="task"><input type="checkbox" data-g="comp" id="comp1c"><span>Contratos administrativos e licitação à luz da Lei nº 14.133/2021; processo administrativo; agentes públicos; serviços públicos; controle da Administração; improbidade administrativa; bens públicos.</span></label>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="num">C2</span><span class="t">Noções de Direito Constitucional</span><span class="meta" data-count="comp2"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="comp" id="comp2a"><span>Direitos e garantias fundamentais; direitos sociais; cidadania.</span></label>
+        <label class="task"><input type="checkbox" data-g="comp" id="comp2b"><span>Organização do Estado e dos Municípios; CF/88, arts. 37 a 41 (administração pública, servidores e teto remuneratório).</span></label>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="num">C3</span><span class="t">Noções de Administração Pública, governança e ciclo orçamentário</span><span class="meta" data-count="comp3"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="comp" id="comp3a"><span>Modelos de administração pública: burocrática, gerencial (new public management) e governança pública; accountability e transparência.</span></label>
+        <label class="task"><input type="checkbox" data-g="comp" id="comp3b"><span>Políticas públicas: formulação, implementação e avaliação; arranjos institucionais, conselhos e parcerias com a sociedade civil (OSCIP, organizações sociais, consórcios e terceirização).</span></label>
+        <label class="task"><input type="checkbox" data-g="comp" id="comp3c"><span>Planejamento público e ciclo orçamentário: PPA, LDO e LOA; gestão por resultados, indicadores e avaliação de programas.</span></label>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== CG ===== -->
+  <div class="prog-pane" id="p-cg">
+    <div class="prog-head-row"><span class="mono" style="color:var(--muted)">Conhecimentos Gerais — 15 questões × 1,00 ponto</span><span class="counter" data-count="cg">0/0</span></div>
+    <details class="topic" open>
+      <summary><span class="num">G1</span><span class="t">História e Geografia de Mato Grosso</span><span class="meta" data-count="cg1"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="cg" id="cg1a"><span>História colonial: bandeirantes, fundação de Cuiabá, Vila Bela da Santíssima Trindade e Capitania de Mato Grosso; escravidão indígena e negra.</span></label>
+        <label class="task"><input type="checkbox" data-g="cg" id="cg1b"><span>Período imperial: crise da mineração, Rusga, quilombos, presidentes de província, Guerra da Tríplice Aliança e participação mato-grossense; economia pós-guerra; fim do Império.</span></label>
+        <label class="task"><input type="checkbox" data-g="cg" id="cg1c"><span>Período republicano: coronelismo, Primeira República (usinas e pecuária), Era Vargas, política fundiária, governadores estaduais e tópicos atuais (política, economia, tecnologia, energia, sustentabilidade, ecologia).</span></label>
+        <label class="task"><input type="checkbox" data-g="cg" id="cg1d"><span>Geografia: posição na região Centro-Oeste, geopolítica, ocupação do território, domínios naturais, aspectos socioeconômicos e étnicos, fronteira agrícola, urbanização e economia no contexto nacional.</span></label>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="num">G2</span><span class="t">Noções de Ética e Filosofia</span><span class="meta" data-count="cg2"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="cg" id="cg2a"><span>Fundamentos da filosofia; filosofia moral/ética; consciência crítica; valores éticos e cultura.</span></label>
+        <label class="task"><input type="checkbox" data-g="cg" id="cg2b"><span>Juízos de fato e de valor; ética e cidadania; racionalismo ético; ética e liberdade.</span></label>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="num">G3</span><span class="t">Relações Interpessoais</span><span class="meta" data-count="cg3"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="cg" id="cg3a"><span>Relações humanas e comunicação interpessoal; características de um bom atendimento; postura profissional e integração.</span></label>
+        <label class="task"><input type="checkbox" data-g="cg" id="cg3b"><span>Empatia, capacidade de ouvir e argumentação flexível no ambiente de trabalho.</span></label>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="num">G4</span><span class="t">Noções de Administração Pública (Conhecimentos Gerais)</span><span class="meta" data-count="cg4"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="cg" id="cg4a"><span>Estado, governo e administração pública: conceitos, elementos, poderes, fins e princípios; organização administrativa direta e indireta.</span></label>
+        <label class="task"><input type="checkbox" data-g="cg" id="cg4b"><span>Agentes públicos (espécies e classificação, cargo, emprego e função); poderes administrativos; atos administrativos; controle administrativo, legislativo e judicial; responsabilidade civil do Estado.</span></label>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== BASICOS ===== -->
+  <div class="prog-pane" id="p-bas">
+    <div class="prog-head-row"><span class="mono" style="color:var(--muted)">Conhecimentos Básicos — 15 questões × 1,00 ponto</span><span class="counter" data-count="bas">0/0</span></div>
+    <details class="topic" open>
+      <summary><span class="num">B1</span><span class="t">Língua Portuguesa</span><span class="meta" data-count="bas1"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="bas" id="bas1a"><span>Leitura e interpretação de textos de gêneros diversos; condições de produção e marcas composicionais; variedades linguísticas e registros formal/informal.</span></label>
+        <label class="task"><input type="checkbox" data-g="bas" id="bas1b"><span>Fonética (prosódia, ortografia); morfologia (formação, classificação e flexão); sintaxe (concordâncias, regências, colocação pronominal, tempos e modos verbais); semântica (polissemia, paronímia, homonímia, denotação/conotação).</span></label>
+        <label class="task"><input type="checkbox" data-g="bas" id="bas1c"><span>Textualidade: coesão, coerência, intertextualidade e argumentação; pontuação; tipos de discurso direto e indireto.</span></label>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="num">B2</span><span class="t">Raciocínio Lógico e Matemático</span><span class="meta" data-count="bas2"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="bas" id="bas2a"><span>Operações com conjuntos; raciocínio lógico numérico com números reais e sequências.</span></label>
+        <label class="task"><input type="checkbox" data-g="bas" id="bas2b"><span>Proposições, conectivos, negação e tabela-verdade; tautologias; condição necessária e suficiente; equivalências e implicações lógicas; quantificadores.</span></label>
+        <label class="task"><input type="checkbox" data-g="bas" id="bas2c"><span>Argumentação e diagramas lógicos; contagem: princípios aditivo e multiplicativo, arranjos, permutações e combinações; noções de probabilidade.</span></label>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="num">B3</span><span class="t">Noções de Informática (básica da prova objetiva)</span><span class="meta" data-count="bas3"></span></summary>
+      <div class="body">
+        <label class="task"><input type="checkbox" data-g="bas" id="bas3a"><span>Microinformática: conceitos de hardware e software; dispositivos de entrada, saída e armazenamento.</span></label>
+        <label class="task"><input type="checkbox" data-g="bas" id="bas3b"><span>Sistemas operacionais Windows 10/11 e distribuições Linux; pacotes Microsoft Office/Microsoft 365 (Word, Excel, PowerPoint) e LibreOffice 7+ (Writer, Calc, Impress), incluindo atalhos de teclado.</span></label>
+        <label class="task"><input type="checkbox" data-g="bas" id="bas3c"><span>Redes e internet: protocolos e arquitetura TCP/IP; navegadores (Edge, Firefox, Chrome); correio eletrônico e ferramentas de colaboração; computação em nuvem e serviços online.</span></label>
+        <label class="task"><input type="checkbox" data-g="bas" id="bas3d"><span>Segurança: vírus, malware, phishing e engenharia social; backup, firewall, antivírus e autenticação em dois fatores; noções da Lei nº 13.709/2018 (LGPD).</span></label>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= VIEW: CRONOGRAMA ================= -->
+<section class="view" id="view-cronograma">
+  <div class="block-head" style="margin-top:26px"><h2>Cronograma de 28 dias até a prova</h2><span class="hint">premissa: cerca de 2h por dia útil e 3–4h nos finais de semana; ajuste à sua realidade</span></div>
+
+  <div class="callout amber" style="margin-bottom:18px">
+    <h3>Premissa de carga horária (estimativa de estudo, não regra do edital)</h3>
+    <p>Como a disponibilidade não foi informada, a distribuição abaixo usa 2h nos dias úteis e 3–4h no sábado/domingo. Se você tem menos tempo por dia, preserve a ordem das fases (TI específica → leis → simulados) e reduza a quantidade de exercícios por tópico, sem cortar os Conhecimentos Específicos. Se puder dedicar mais, use o tempo em simulados e revisão de erros.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-date">23/11 a<br>06/12</div>
+    <div class="tl-axis"><div class="tl-dot"></div></div>
+    <div class="tl-body">
+      <h3>Fase 1 · Cobertura e mapeamento (2 semanas)</h3>
+      <p>Cobrir a base dos Conhecimentos Específicos e iniciar a legislação municipal. Objetivo: entender o programa completo e levantar o que já é domínio (as atribuições do cargo exigem formação na área).</p>
+      <ul class="tight">
+        <li><strong>TI:</strong> tópicos 01 a 07 (fundamentos, lógica, engenharia de software, web/API, banco de dados, redes, sistemas operacionais).</li>
+        <li><strong>Legislação:</strong> L1 (Lei Orgânica de Cuiabá) e L2 (Regimento Interno da Câmara) em leitura estruturada com esquemas.</li>
+        <li><strong>Básicos:</strong> Português e Raciocínio Lógico em prática curta e diária; Noções de Informática básica em revisão leve.</li>
+        <li><strong>Gerais:</strong> primeiro contato com História/Geografia de MT e Noções de Administração Pública.</li>
+      </ul>
+      <div class="chips"><span class="tag">revisão ativa</span><span class="tag">questões por tópico</span><span class="tag">esquemas das leis</span></div>
+    </div>
+
+    <div class="tl-date">07/12 a<br>15/12</div>
+    <div class="tl-axis"><div class="tl-dot"></div></div>
+    <div class="tl-body">
+      <h3>Fase 2 · Aprofundamento e prática dirigida (9 dias)</h3>
+      <p>Entrar nos tópicos de maior valor estratégico e transformar leitura em questões. Aqui começa o treino da discursiva.</p>
+      <ul class="tight">
+        <li><strong>TI:</strong> tópicos 08 a 13 (segurança, governança, Git/CI-CD/containeres, BI, licitação pública, LGPD/LAI/suporte).</li>
+        <li><strong>Legislação:</strong> L3 (Estatuto dos Servidores) e L4 (Plano de Cargos e LC nº 609/2026); revisão encadeada de L1 e L2.</li>
+        <li><strong>Complemento:</strong> noções de Direito Administrativo (Lei 14.133), Direito Constitucional (arts. 37–41) e ciclo orçamentário PPA/LDO/LOA.</li>
+        <li><strong>Discursiva:</strong> uma dissertação por semana sobre tema de TI (ver aba "Discursiva e títulos"), com correção da forma (ortografia, coesão, 20–30 linhas).</li>
+        <li><strong>Gerais:</strong> revisão de Ética, Relações Interpessoais e Geografia/História de MT em blocos curtos.</li>
+      </ul>
+      <div class="chips"><span class="tag">resolução de questões</span><span class="tag">caderno de erros</span><span class="tag">discursiva semanal</span></div>
+    </div>
+
+    <div class="tl-date">16/12 a<br>19/12</div>
+    <div class="tl-axis"><div class="tl-dot"></div></div>
+    <div class="tl-body">
+      <h3>Fase 3 · Revisão integrada e simulados (4 dias)</h3>
+      <p>Consolidar sob condições de prova e revisar apenas o que falhou. Reduzir volume novo e proteger descanso na véspera.</p>
+      <ul class="tight">
+        <li>Simulado objetivo completo: 70 questões no tempo de 4h30, com gabarito e análise por área (Básicos, Gerais, Específicos).</li>
+        <li>Nova discursiva completa, seguida de conferência dos critérios (80 conteúdo / 20 forma).</li>
+        <li>Revisão dos esquemas das quatro leis e dos pontos do caderno de erros; última revisão de Segurança, Banco de Dados, Redes e Governança.</li>
+        <li>Véspera (19/12): revisão curta de leis e pontos de lógica; material e documento separados; sono regular.</li>
+      </ul>
+      <div class="chips"><span class="tag">simulado cronometrado</span><span class="tag">revisão de erros</span><span class="tag">sem conteúdo novo na véspera</span></div>
+    </div>
+
+    <div class="tl-date">20/12</div>
+    <div class="tl-axis"><div class="tl-dot" style="background:var(--green)"></div></div>
+    <div class="tl-body">
+      <h3>Dia da prova · domingo, turno da manhã</h3>
+      <p>Objetiva e discursiva aplicadas no mesmo turno (item 10.1); duração de 4h30 (item 10.2). Chegada com 1 hora de antecedência, caneta esferográfica transparente preta ou azul, documento oficial e Cartão de Confirmação de Inscrição.</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="block-head"><h2>Semana-padrão ilustrativa (sob a premissa de 2h/dia útil)</h2></div>
+    <div class="table-scroll">
+    <table>
+      <colgroup><col style="width:16%"><col style="width:44%"><col style="width:22%"><col style="width:18%"></colgroup>
+      <thead><tr><th>Dia</th><th>Bloco principal (60–75 min)</th><th>Bloco secundário (45–60 min)</th><th>Encerramento (10 min)</th></tr></thead>
+      <tbody>
+        <tr><td>Segunda</td><td>TI específico: leitura ativa + anotações do tópico da fase</td><td>Português: interpretação e sintaxe (10–12 questões)</td><td>Revisão do tópico em 3 perguntas mentais</td></tr>
+        <tr><td>Terça</td><td>TI específico: exercícios e caderno de erros</td><td>Raciocínio Lógico: proposições, tabela-verdade, conjuntos</td><td>Anotar dúvidas para buscar na quarta</td></tr>
+        <tr><td>Quarta</td><td>Legislação: leitura da lei do dia + mapa mental</td><td>Noções de Informática básica ou Administração Pública</td><td>Resumo de 5 linhas da lei</td></tr>
+        <tr><td>Quinta</td><td>TI específico: próximo tópico da fase</td><td>Português ou Raciocínio Lógico alternado</td><td>Marcar checklists na aba Programa</td></tr>
+        <tr><td>Sexta</td><td>Revisão dos tópicos da semana (TI + lei)</td><td>Conhecimentos Gerais (História/Geo MT, Ética, Relações)</td><td>Preparar lista de matérias do sábado</td></tr>
+        <tr><td>Sábado</td><td colspan="2">Bloco longo (2,5–3h): revisão das leis + 20–30 questões de TI da semana + uma discursiva quinzenal</td><td>Conferir caderno de erros</td></tr>
+        <tr><td>Domingo</td><td colspan="2">Bloco curto (1–1,5h): revisão leve e planejamento da semana; descanso compensatório se a semana foi pesada</td><td>Definir as metas da próxima segunda</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:10px">Os horários são uma referência de divisão, não um cronograma oficial. O critério de ajuste é simples: se o bloco principal não couber no dia, reduza o secundário; nunca elimine o bloco de TI específica (peso de 70 pontos na objetiva e tema da discursiva).</p>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>Ações de hoje (domingo, 22/11)</h2></div>
+    <div class="card today">
+      <div class="step"><div class="n"></div><div class="st"><h4>Garanta a inscrição dentro do prazo</h4><p>Inscrições até 30/11/2026 em www.selecon.org.br; taxa de R$ 120,00 com pagamento até 01/12/2026. Se já estiver inscrito, confira os dados e a modalidade de concorrência (ampla, negros/índios ou PcD).</p></div></div>
+      <div class="step"><div class="n"></div><div class="st"><h4>Reúna as fontes de estudo</h4><p>Baixe as quatro leis municipais (aba "Fontes e leis") e as Leis federais nº 14.133/2021, nº 13.709/2018 e nº 12.527/2011; separe material de referência para TI (documentações oficiais e apostilas da banca).</p></div></div>
+      <div class="step"><div class="n"></div><div class="st"><h4>Primeira sessão (60–90 min)</h4><p>Mapeie o programa da aba "Programa": marque o que você já domina em TI e o que precisa de estudo; inicie o Tópico 01 (fundamentos e arquitetura) e faça uma bateria curta de Português (concordância/regência) para aquecer.</p></div></div>
+      <div class="step"><div class="n"></div><div class="st"><h4>Dez questões do tópico 01</h4><p>No <a href="pratica-ti.html">banco de prática</a>, filtre fundamentos e responda sem consulta. O que errar volta amanhã na revisão.</p></div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>Pontos de checagem para ajustar o plano</h2></div>
+    <div class="grid-2">
+      <div class="callout"><h3>Após a Fase 1 (06/12)</h3><p>Verifique se os tópicos TI 01–07 estão marcados e se as duas primeiras leis foram lidas. Se não, remaneje da revisão de Gerais na semana seguinte antes de avançar para os tópicos finais de TI.</p></div>
+      <div class="callout green"><h3>Após o primeiro simulado (Fase 3)</h3><p>Compare o desempenho por área: Específicos precisam ser o maior acerto; Básicos e Gerais não podem zerar em nenhuma disciplina. Use o caderno de erros para direcionar a revisão final.</p></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= VIEW: DISCURSIVA E TITULOS ================= -->
+<section class="view" id="view-discursiva">
+  <div class="block-head" style="margin-top:26px"><h2>Prova discursiva (2ª etapa) e avaliação de títulos</h2><span class="hint">itens 9.2 e 12 do edital</span></div>
+
+  <section class="block">
+    <div class="block-head"><h2>Regras da discursiva</h2></div>
+    <div class="table-scroll">
+    <table>
+      <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+      <tbody>
+        <tr><th>Caráter</th><td>Eliminatória e classificatória; aplicada no mesmo dia da prova objetiva (item 9.2.1).</td></tr>
+        <tr><th>Tema</th><td>Conhecimento específico do cargo, conforme o Anexo V — para este cargo, os tópicos de TI da aba "Programa" (item 9.2.3).</td></tr>
+        <tr><th>Extensão</th><td>Mínimo de 20 e máximo de 30 linhas (item 9.2.3). Extensão inferior ao mínimo zera a prova (item 9.2.8).</td></tr>
+        <tr><th>Pontuação</th><td>Conteúdo: 80 pontos (ideias fundamentais, fidelidade ao tema, consistência, relevância, progressão temática); Correção formal: 20 pontos (ortografia, acentuação, vocabulário, morfossintaxe, pontuação e coesão) — item 9.2.4.</td></tr>
+        <tr><th>Habilitação</th><td>Mínimo de 40 pontos (item 9.2.9). A prova é manuscrita, com caneta transparente preta ou azul; não é permitida consulta (itens 9.2.5 e 9.2.6).</td></tr>
+        <tr><th>Correção</th><td>Quadro desidentificado; qualquer marca que identifique o candidato anula a prova (item 9.2.7). Só é corrigida dos candidatos habilitados na objetiva e classificados até 20 vezes o número de vagas imediatas, mais empatados, além de todos os candidatos PcD e negros/índios habilitados (item 9.2.2).</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>Como treinar a dissertação (20–30 linhas)</h2></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Estrutura recomendada</h3>
+        <ul class="tight">
+          <li><strong>Introdução (2–4 linhas):</strong> apresentar o tema e a tese (ponto de vista/definição central), sem rodeios.</li>
+          <li><strong>Desenvolvimento (14–20 linhas):</strong> 2 a 3 blocos: conceito e fundamentos → regras, normas ou componentes → aplicação na Administração Pública ou na Câmara Municipal.</li>
+          <li><strong>Conclusão (2–4 linhas):</strong> sintetizar a tese e propor encaminhamento (boas práticas, políticas, controles).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Critérios práticos de correção</h3>
+        <ul class="tight">
+          <li>Fidelidade ao tema: não fuja do assunto proposto; abordagem tangencial ou divagações reduzem a nota (item 9.2.8).</li>
+          <li>Conteúdo: usar terminologia técnica correta (por exemplo, disponibilidade, integridade, confidencialidade) e citar normas quando aplicável (ISO 27001, LGPD, Lei 14.133).</li>
+          <li>Forma (20 pontos): ortografia, acentuação, concordância, regência, pontuação e conectivos de coesão; letra legível.</li>
+          <li>Treino: uma dissertação por semana na Fase 2 e outra na Fase 3, cronometrada em 45–50 minutos, com autoconferência das linhas e da forma. Use a <a href="discursiva.html">página de redação</a>: ela conta as linhas e marca 50 minutos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>Temas prováveis de treino (estimativa com base no programa, não previsão oficial)</h2></div>
+    <div class="card">
+      <label class="task"><input type="checkbox" data-g="disc" id="disc1"><span>Governança de TI e PDTI na Câmara Municipal: planejamento, indicadores e alinhamento com o Poder Legislativo.</span></label>
+      <label class="task"><input type="checkbox" data-g="disc" id="disc2"><span>Segurança da informação: políticas, controles, resposta a incidentes e compatibilidade com a ISO/IEC 27001/27002.</span></label>
+      <label class="task"><input type="checkbox" data-g="disc" id="disc3"><span>LGPD e Lei de Acesso à Informação no serviço público: deveres do agente, tratamento de dados e transparência.</span></label>
+      <label class="task"><input type="checkbox" data-g="disc" id="disc4"><span>Bancos de dados: modelagem, integridade, estratégias de backup e recuperação de desastres.</span></label>
+      <label class="task"><input type="checkbox" data-g="disc" id="disc5"><span>Redes e suporte ao usuário: infraestrutura, níveis de atendimento, SLA e documentação técnica.</span></label>
+      <label class="task"><input type="checkbox" data-g="disc" id="disc6"><span>Contratação de soluções de TI na Administração Pública à luz da Lei nº 14.133/2021: fiscalização e gestão de contratos.</span></label>
+      <label class="task"><input type="checkbox" data-g="disc" id="disc7"><span>Engenharia de software e métodos ágeis: requisitos, testes e manutenção de sistemas da Câmara.</span></label>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>Avaliação de títulos (classificatória · máximo de 9,0 pontos)</h2><span class="hint">item 12</span></div>
+    <div class="table-scroll">
+    <table>
+      <colgroup><col style="width:18%"><col style="width:52%"><col style="width:14%"><col style="width:16%"></colgroup>
+      <thead><tr><th>Item</th><th>Título aceito</th><th class="num">Pontos</th><th class="num">Máximo</th></tr></thead>
+      <tbody>
+        <tr><td>Doutorado</td><td>Diploma/certificado de conclusão de instituição reconhecida pelo MEC, na área relacionada ao cargo (uma única titulação por item).</td><td class="num">4,0</td><td class="num">4,0</td></tr>
+        <tr><td>Mestrado</td><td>Diploma/certificado de conclusão com ata de dissertação, sem pendência, em instituição reconhecida pelo MEC, na área do cargo.</td><td class="num">3,0</td><td class="num">3,0</td></tr>
+        <tr><td>Especialização <span class="mono">lato sensu</span></td><td>Certificado/declaração com histórico escolar e carga horária mínima de 360 horas, instituição reconhecida pelo MEC, na área do cargo.</td><td class="num">2,0</td><td class="num">2,0</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="callout"><h3>Regras importantes</h3>
+        <p>Os títulos são enviados por upload no prazo de convocação (após objetiva e discursiva); só valem cursos concluídos até essa data. Diplomas e certificados digitais são aceitos quando há validação eletrônica (Portaria MEC nº 554/2019). Cursos no exterior exigem tradução juramentada e revalidação (item 12.6).</p></div>
+      <div class="callout green"><h3>Providência agora</h3>
+        <p>Levante diplomas de graduação, pós-graduações concluídas e certificados com validação; na área de TI, qualquer especialização, mestrado ou doutorado conta para a classificação final e aparece antes da discursiva no critério de desempate (item 13.2, "b").</p></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= VIEW: FONTES E LEIS ================= -->
+<section class="view" id="view-fontes">
+  <div class="block-head" style="margin-top:26px"><h2>Fontes de estudo e documentos-alvo</h2><span class="hint">parta sempre do edital; as leis e documentações abaixo sustentam o programa do Anexo V</span></div>
+
+  <section class="block">
+    <div class="block-head"><h2>1 · Edital, banca e acompanhamento</h2></div>
+    <div class="card">
+      <ul class="tight">
+        <li><strong>Edital nº 001/2026-CMC</strong>, consolidado com a Retificação nº 01/2026: Anexo I (cronograma), Anexo II (vagas), Anexo III (requisitos e vencimentos), Anexo IV (atribuições), Anexo V (conteúdos programáticos) e itens 9 (provas), 12 (títulos) e 13 (resultado e desempate).</li>
+        <li><strong>Banca Instituto Selecon</strong> (www.selecon.org.br): inscrições, homologação, Cartão de Confirmação de Inscrição, gabaritos e resultados. Provas anteriores da banca servem como prática de estilo; não substituem o programa deste edital e não constituem previsão de questões.</li>
+        <li><strong>Câmara Municipal de Cuiabá</strong> (www.camaracuiaba.mt.gov.br): atos oficiais, legislação municipal e divulgação do certame.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>2 · Legislação municipal (Conhecimentos Específicos)</h2></div>
+    <div class="card">
+      <ul class="tight">
+        <li><strong>L1 ·</strong> Lei Orgânica do Município de Cuiabá-MT.</li>
+        <li><strong>L2 ·</strong> Regimento Interno da Câmara Municipal de Cuiabá (Resolução nº 08, de 15 de dezembro de 2016): Mesa Diretora, Plenário, Comissões, sessões e processo legislativo.</li>
+        <li><strong>L3 ·</strong> Lei Complementar nº 93, de 23 de junho de 2003 (Estatuto dos Servidores do Município de Cuiabá).</li>
+        <li><strong>L4 ·</strong> Lei Complementar nº 235, de 3 de junho de 2011 (Plano de Cargos, Carreiras e Vencimentos da Câmara), com as alterações da Lei Complementar nº 609, de 3 de julho de 2026 — inclui o cargo de Analista Legislativo – TI (art. 4º, § 8º) e suas atribuições do Anexo IV.</li>
+      </ul>
+      <p class="note" style="margin-top:8px">Estude em trios: texto legal → mapa mental dos pontos cobráveis → questões/associações. Priorize estrutura, competências, direitos, deveres e números de artigos diretamente ligados ao serviço da Câmara.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>3 · Legislação federal recorrente (consulte pelo Planalto: www.planalto.gov.br)</h2></div>
+    <div class="card">
+      <ul class="tight">
+        <li><strong>Lei nº 14.133/2021</strong> — Nova Lei de Licitações e Contratos Administrativos: modalidades, fases, contratos, gestão e fiscalização (Tópicos 12 do TI e Complemento C1).</li>
+        <li><strong>Lei nº 13.709/2018 (LGPD)</strong> — conceitos, bases legais, agentes de tratamento, direitos do titular e sanções (Tópico 13 e Noções de Informática básica).</li>
+        <li><strong>Lei nº 12.527/2011 (Lei de Acesso à Informação)</strong> — transparência ativa e passiva, pedidos de acesso e obrigações do poder público (Tópico 13).</li>
+        <li><strong>Constituição Federal/1988</strong>, arts. 37 a 41 — administração pública e regime dos servidores; noções de direitos e garantias fundamentais (Complemento C2 e Noções de Administração Pública).</li>
+        <li><strong>Lei nº 8.429/1992 (Improbidade Administrativa)</strong> como apoio ao Direito Administrativo, e Lei nº 10.741/2003 (Estatuto da Pessoa Idosa) por causa do critério de desempate por idade (item 13.2).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>4 · Referências técnicas de TI (documentação oficial, gratuita)</h2></div>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Desenvolvimento e dados</h4>
+        <ul class="tight">
+          <li>MDN Web Docs: HTML, CSS, JavaScript e HTTP (Tópicos 02, 04 e 11).</li>
+          <li>Documentação PostgreSQL e MySQL: SQL, modelagem e administração (Tópico 05).</li>
+          <li>Git documentation (git-scm.com/docs) e Docker Docs (Tópico 10).</li>
+        </ul>
+        <h4>Infraestrutura</h4>
+        <ul class="tight">
+          <li>Linux man pages e documentação oficial de distribuições; documentação Microsoft Windows para usuários, grupos e serviços (Tópico 07).</li>
+          <li>Modelos OSI/TCP-IP e referências de cabeamento estruturado (Tópico 06).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Segurança e governança</h4>
+        <ul class="tight">
+          <li>OWASP Top 10 (aplicações web); estrutura da ABNT NBR ISO/IEC 27001 e controles da 27002 (Tópico 08).</li>
+          <li>Fundamentos de ITIL 4 e COBIT; modelo de PDTI como referência de estrutura (Tópico 09).</li>
+          <li>Guias de criptografia, PKI e resposta a incidentes; conceitos de SLA e service desk (Tópicos 08, 09 e 13).</li>
+        </ul>
+        <h4>Prática</h4>
+        <ul class="tight">
+          <li>Caderno de erros por tópico; questões de concursos anteriores de TI (analista/analista de sistemas) para medir leitura e ritmo.</li>
+          <li>Ambiente de laboratório simples: SQLite/PostgreSQL local, um repositório Git e exercícios de SQL e de linha de comando Linux.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>5 · Básicos e Gerais</h2></div>
+    <div class="card">
+      <ul class="tight">
+        <li><strong>Língua Portuguesa:</strong> gramática voltada para concurso (concordância, regência, crase, pontuação, coesão) e leitura de textos variados.</li>
+        <li><strong>Raciocínio Lógico e Matemático:</strong> conjuntos, tabela-verdade, equivalências, combinatória (arranjos, permutações, combinações) e probabilidade básica.</li>
+        <li><strong>Noções de Informática básica:</strong> Windows 10/11 e Linux, Office 365 e LibreOffice 7+, TCP/IP, nuvem, backup, firewall, antivírus, 2FA e LGPD.</li>
+        <li><strong>História e Geografia de Mato Grosso:</strong> eixo colonial (bandeirantes, fundação de Cuiabá e de Vila Bela), imperial (Rusga, quilombos, Guerra do Paraguai), republicano (coronelismo, pecuária, Era Vargas, fronteira agrícola) e geografia atual (domínios naturais, socioeconomia, etnia e urbanização).</li>
+        <li><strong>Ética e Filosofia, Relações Interpessoais e Noções de Administração Pública:</strong> apostilas e resumos alinhados aos oito e sete itens do Anexo V, com revisão espaçada.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>Checklist de organização do material</h2></div>
+    <div class="card">
+      <label class="task"><input type="checkbox" data-g="org" id="org1"><span>Pasta/arquivo por eixo: TI específica, Legislação municipal, Básicos, Gerais, Discursiva.</span></label>
+      <label class="task"><input type="checkbox" data-g="org" id="org2"><span>Resumo de uma página para cada uma das quatro leis municipais.</span></label>
+      <label class="task"><input type="checkbox" data-g="org" id="org3"><span>Caderno de erros: questão errada → tema → causa → revisão programada.</span></label>
+      <label class="task"><input type="checkbox" data-g="org" id="org4"><span>Lista de documentos para títulos e para a posse (diploma, identidade, quitação eleitoral e militar, declaração de bens — item 3.1 e 16 do edital).</span></label>
+      <label class="task"><input type="checkbox" data-g="org" id="org5"><span>Calendário com as datas do Anexo I: inscrição, pagamento, prova, resultados e entrega de títulos.</span></label>
+    </div>
+  </section>
+</section>
+
+<footer class="foot">
+  Plano orientativo elaborado a partir do Edital nº 001/2026-CMC, consolidado com a Retificação nº 01/2026 (60 páginas). Pesos, datas e regras de correção conferidos nos itens 4, 9.1, 9.2, 12 e 13 e nos Anexos I, II, III, IV e V. O cronograma usa premissas de carga horária rotuladas na aba "Cronograma"; adapte conforme sua disponibilidade real. Este material não substitui o edital oficial nem garante aprovação.
+</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY='cmc-ti-plano-v1';
+  var state={};
+  try{ state=JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{}; }catch(e){ state={}; }
+  function persist(){ try{ localStorage.setItem(STORE_KEY,JSON.stringify(state)); }catch(e){} }
+
+  /* navegação principal */
+  var navButtons=document.querySelectorAll('#tabs button');
+  function showView(id){
+    var target=document.getElementById('view-'+id);
+    if(!target) id='visao', target=document.getElementById('view-visao');
+    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
+    target.classList.add('active');
+    navButtons.forEach(function(b){ b.classList.toggle('active', b.dataset.view===id); });
+    try{ history.replaceState(null,'','#view-'+id); }catch(e){}
+    window.scrollTo(0,0);
+  }
+  navButtons.forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.view); }); });
+
+  /* abas do programa */
+  var progTabs=document.querySelectorAll('#prog-tabs button');
+  progTabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      progTabs.forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      document.querySelectorAll('.prog-pane').forEach(function(p){p.classList.remove('active');});
+      var pane=document.getElementById(b.dataset.pane);
+      if(pane) pane.classList.add('active');
+    });
+  });
+
+  /* checklists */
+  function refresh(){
+    var groups={}, done=0, total=0;
+    document.querySelectorAll('input[type=checkbox][data-g]').forEach(function(cb){
+      var g=cb.dataset.g; groups[g]=groups[g]||{done:0,total:0};
+      groups[g].total++; total++;
+      if(cb.checked){ groups[g].done++; done++; }
+      var lab=cb.closest('label.task');
+      if(lab) lab.classList.toggle('done',cb.checked);
+    });
+    Object.keys(groups).forEach(function(g){
+      document.querySelectorAll('[data-count="'+g+'"]').forEach(function(el){ el.textContent=groups[g].done+'/'+groups[g].total; });
+    });
+    var prefix={};
+    document.querySelectorAll('input[type=checkbox][data-g]').forEach(function(cb){
+      var m=(cb.id||'').match(/^([a-z]+-?\d+)/); if(!m) return;
+      var p=m[1]; prefix[p]=prefix[p]||{done:0,total:0};
+      prefix[p].total++; if(cb.checked) prefix[p].done++;
+    });
+    Object.keys(prefix).forEach(function(p){
+      document.querySelectorAll('[data-count="'+p+'"]').forEach(function(el){ el.textContent=prefix[p].done+'/'+prefix[p].total; });
+    });
+    var all=document.querySelector('[data-count="geral"]');
+    if(all) all.textContent=done+'/'+total+' itens';
+  }
+
+  document.querySelectorAll('input[type=checkbox][data-g]').forEach(function(cb){
+    cb.checked=!!state[cb.id];
+    cb.addEventListener('change',function(){ state[cb.id]=cb.checked; persist(); refresh(); });
+  });
+  refresh();
+
+  /* rota inicial por hash */
+  function fromHash(){
+    var h=(location.hash||'').replace('#view-','').replace('#','');
+    if(h && document.getElementById('view-'+h)) showView(h);
+  }
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>
