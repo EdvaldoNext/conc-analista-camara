@@ -182,8 +182,16 @@
 
   var fila = [];
   var revealed = {};
+  function shuffle(src){
+    var a = src.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
   function rebuild(){
-    fila = mode === "simulado" && sim ? sim.items.slice() : list();
+    fila = mode === "simulado" && sim ? sim.items.slice() : shuffle(list());
     if (cursor >= fila.length) cursor = 0;
   }
   document.getElementById("modes").addEventListener("click", function(ev){
@@ -215,11 +223,7 @@
     return base;
   }
   function startSim(){
-    var src = pool().slice();
-    for (var i = src.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i+1));
-      var tmp = src[i]; src[i] = src[j]; src[j] = tmp;
-    }
+    var src = shuffle(pool());
     sim = { items: src.slice(0, Math.min(10, src.length)), answers: {}, left: 25*60, done: false, timer: null };
     tick();
     sim.timer = setInterval(tick, 1000);
