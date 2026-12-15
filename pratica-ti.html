@@ -105,6 +105,7 @@
     <label>Tema <select id="tema"></select></label>
     <span class="timer" id="timer" hidden>25:00</span>
     <button class="go" id="next" type="button">Próxima</button>
+    <button class="go" id="again-train" type="button">Responder de novo</button>
     <button class="go" id="end-sim" type="button" hidden>Encerrar simulado</button>
   </div>
   <div class="progress"><i id="bar"></i></div>
@@ -115,6 +116,7 @@
   </footer>
 </main>
 <script src="banco.js"></script>
+<script src="banco-mais.js"></script>
 <script>
 (function(){
   "use strict";
@@ -162,10 +164,19 @@
   var opt0 = document.createElement("option");
   opt0.value = "all"; opt0.textContent = "Todos os temas";
   tema.appendChild(opt0);
+  var grupoAtual = "";
+  var grupoEl = null;
   TOPICOS.forEach(function(t){
+    var g = t.grupo || "Temas";
+    if (g !== grupoAtual) {
+      grupoAtual = g;
+      grupoEl = document.createElement("optgroup");
+      grupoEl.label = g;
+      tema.appendChild(grupoEl);
+    }
     var o = document.createElement("option");
     o.value = t.id; o.textContent = t.nome;
-    tema.appendChild(o);
+    grupoEl.appendChild(o);
   });
     tema.addEventListener("change", function(){ topic = tema.value; cursor = 0; stopTimer(); sim = null; revealed = {}; mode = "treino"; document.querySelectorAll("#modes button").forEach(function(x){ x.classList.toggle("active", x.dataset.mode === "treino"); }); rebuild(); render(); });
 
@@ -284,8 +295,10 @@
     var items = fila;
     var card = document.getElementById("card");
     var endBtn = document.getElementById("end-sim");
+    var againBtn = document.getElementById("again-train");
     var timer = document.getElementById("timer");
     endBtn.hidden = mode !== "simulado" || !sim || sim.done;
+    againBtn.hidden = mode === "simulado";
     timer.hidden = mode !== "simulado" || !sim;
     if (mode !== "simulado") stopTimer();
     if (cursor >= items.length) cursor = 0;
@@ -400,6 +413,22 @@
   document.getElementById("next").addEventListener("click", function(){
     if (!fila.length) return;
     cursor = (cursor + 1) % fila.length;
+    render();
+  });
+  document.getElementById("again-train").addEventListener("click", function(){
+    var ids = pool().map(function(q){ return q.id; });
+    if (!ids.length) return;
+    var onde = topic === "all" ? "de todos os temas" : "deste tema";
+    if (!confirm("As questões " + onde + " voltam em branco para você responder de novo. O placar da primeira tentativa continua salvo.")) return;
+    ids.forEach(function(id){
+      var s = state[id];
+      if (!s) return;
+      delete s.lastChoice;
+      delete s.lastCorrect;
+      delete revealed[id];
+    });
+    save();
+    cursor = 0;
     render();
   });
   document.getElementById("end-sim").addEventListener("click", finishSim);
