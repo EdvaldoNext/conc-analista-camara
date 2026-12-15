@@ -416,17 +416,10 @@
     render();
   });
   document.getElementById("again-train").addEventListener("click", function(){
-    var ids = pool().map(function(q){ return q.id; });
-    if (!ids.length) return;
-    var onde = topic === "all" ? "de todos os temas" : "deste tema";
-    if (!confirm("As questões " + onde + " voltam em branco para você responder de novo. O placar da primeira tentativa continua salvo.")) return;
-    ids.forEach(function(id){
-      var s = state[id];
-      if (!s) return;
-      delete s.lastChoice;
-      delete s.lastCorrect;
-      delete revealed[id];
-    });
+    if (!Object.keys(state).length) return;
+    if (!confirm("Zera a 1ª tentativa, as feitas e a revisão de hoje. As questões voltam em branco.")) return;
+    Object.keys(state).forEach(function(id){ delete state[id]; });
+    revealed = {};
     save();
     cursor = 0;
     render();
